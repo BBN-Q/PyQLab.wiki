@@ -1,1 +1,35 @@
 Welcome to the PyQLab wiki!
+
+## Example QGL usages
+
+### Ramsey
+A simple Ramsey experiment with 50 steps between 0 and 100us:
+```python
+import numpy as np
+from QGL import *
+
+q1 = QubitFactory('q1')
+seqs = [[X90(q1), Id(q1, width=d), X90(q1), MEAS(q1)] for d in np.linspace(0,100e-6, 50)]
+# get a view of the 10th sequence grouped by logical channels
+show(seqs[9])
+# compile
+compile_to_hardware(seqs)
+```
+The `QubitFactory` method is a convenience method to create a `Qubit` object with parameters read from the pulse params file. The string `'q1'` identifies the qubit label to look up in the parameter file. You can also create `Qubit`s on the fly by passing in the parameters.
+
+To define the sequence, the example uses what is known as a list comprehension to express a list of sequences in a single line.
+
+### Multi-qubit
+Multi-qubit sequences are represented with notation similar to a tensor product:
+```python
+import numpy as np
+from QGL import *
+
+q1 = QubitFactory('q1')
+q2 = QubitFactory('q2')
+seq = [X90(q1)*Y(q2), CNOT(q1,q2), Y(q1), CNOT(q1,q2), X90(q1)*Y(q2), MEAS(q1)*MEAS(q2)]
+show(seq)
+compile_to_hardware(seq)
+```
+
+In this example you can see the use of the two-qubit primitive `CNOT`. There are also multi-qubit `MEAS` primitives that can be used for joint measurement channels.
