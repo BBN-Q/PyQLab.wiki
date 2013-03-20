@@ -1,6 +1,6 @@
 Welcome to the PyQLab wiki!
 
-## Example QGL usages
+## Example QGL usage
 
 ### Ramsey
 A simple Ramsey experiment with 50 steps between 0 and 100us:
