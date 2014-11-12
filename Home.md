@@ -9,7 +9,9 @@ To produce a sequence file usable with an AWG (e.g. BBN APS1, APS2, or Tek 5014)
 * slaveTrig (LogicalMarker)
 * digitizerTrig (LogicalMarker)
 
-The naming convention for measurement channels of M-**qubitname** *must* be followed. In addition, the *slaveTrig* and *digitizerTrig* channels are required to compile a sequence.
+The naming convention for measurement channels of M-**qubitname** *must* be followed. In addition, the `slaveTrig` and `digitizerTrig` channels are required to compile a sequence.
+
+To create and manage this library, launch the `ExpSettingsGUI` script in the root PyQLab directory. The first tab, labeled "Channels" has two sub-panels for logical and physical channels, respectively. Start by populating the physical channel tab with physical quadrature and physical marker channels corresponding to your AWG resources. Then, create your logical channels and select the appropriate physical channel for each.
 
 ## Example QGL usage
 
