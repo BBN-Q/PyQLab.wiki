@@ -1,5 +1,16 @@
 Welcome to the PyQLab wiki!
 
+## Getting Started with QGL
+
+To produce a sequence file usable with an AWG (e.g. BBN APS1, APS2, or Tek 5014), QGL relies upon a mapping from *logical* resources (qubits, measurements, markers) to *physical* resources (specific AWG channels). So, your first step is to create a basic channel library with the appropriate logical and physical channels. An example minimal library might include these *logical* channels:
+
+* q1 (Qubit)
+* M-q1 (Measurement)
+* slaveTrig (LogicalMarker)
+* digitizerTrig (LogicalMarker)
+
+The naming convention for measurement channels of M-**qubitname** *must* be followed. In addition, the *slaveTrig* and *digitizerTrig* channels are required to compile a sequence.
+
 ## Example QGL usage
 
 ### Ramsey
