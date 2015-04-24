@@ -13,6 +13,14 @@ The naming convention for measurement channels of M-**qubitname** *must* be foll
 
 To create and manage this library, launch the `ExpSettingsGUI` script in the root PyQLab directory. The first tab, labeled "Channels" has two sub-panels for logical and physical channels, respectively. Start by populating the physical channel tab with physical quadrature and physical marker channels corresponding to your AWG resources. Then, create your logical channels and select the appropriate physical channel for each.
 
+Physical channel names must follow the convention *AWGName*-**channel**, where *AWGName* corresponds to the name of the corresponding AWG in the instrument library. The available **channel** names depend on the type of AWG.
+
+APS: `12, 34, 1m1, 2m1, 3m1, 4m1`  
+APS2: `12, 12m1, 12m2, 12m3, 12m4`  
+Tek5014: `12, 34, 1m1, 1m2, 2m1, 2m2, 3m1, 3m2, 4m1, 4m2`
+
+You'll notice that QGL explicitly groups pairs of analog output channels into quadrature pairs for I/Q modulation of a carrier waveform. Support for single-channel real output is still a TODO.
+
 ## Example QGL usage
 
 ### Ramsey
